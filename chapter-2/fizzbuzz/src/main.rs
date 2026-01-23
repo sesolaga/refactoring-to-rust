@@ -10,26 +10,22 @@ enum Error {
 }
 
 fn print_fizzbuzz(x: i32) -> Result<(), Error> {
-    match fizzbuzz(x) {
-        Ok(result) => {
-            match result {
-                FizzBuzzValue::Fizz => {
-                    println!("Fizz");
-                }
-                FizzBuzzValue::Buzz => {
-                    println!("Buzz");
-                }
-                FizzBuzzValue::FizzBuzz => {
-                    println!("FizzBuzz");
-                }
-                FizzBuzzValue::NotDivisible(num) => {
-                    println!("{}", num);
-                }
-            }
-            Ok(())
+    match fizzbuzz(x)? {
+        FizzBuzzValue::Fizz => {
+            println!("Fizz");
         }
-        Err(e) => Err(e),
+        FizzBuzzValue::Buzz => {
+            println!("Buzz");
+        }
+        FizzBuzzValue::FizzBuzz => {
+            println!("FizzBuzz");
+        }
+        FizzBuzzValue::NotDivisible(num) => {
+            println!("{}", num);
+        }
     }
+
+    Ok(())
 }
 
 fn fizzbuzz(x: i32) -> Result<FizzBuzzValue, Error> {
